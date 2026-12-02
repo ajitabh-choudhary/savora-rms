@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{LayoutDashboard,Armchair,Utensils,ClipboardList,ChefHat,Receipt,Boxes,BarChart3,LogOut,RefreshCw,Plus}from'lucide-react';import'./style.css';
-const API='http://localhost:5000/api',cash=n=>'₹'+Number(n||0).toFixed(2);
+const API=import.meta.env.VITE_API_URL||'http://localhost:5000/api',cash=n=>'₹'+Number(n||0).toFixed(2);
 async function api(path,opts={}){let t=localStorage.getItem('rms_token'),r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{}),...(opts.headers||{})}}),d=await r.json();if(!r.ok)throw Error(d.message||'Request failed');return d}
 function App(){const[user,U]=useState(JSON.parse(localStorage.getItem('rms_user')||'null')),[page,P]=useState('Overview'),[data,D]=useState({}),[msg,M]=useState('');
 const load=async()=>{if(!user)return;try{let keys=['tables','reservations','menu','orders','bills','inventory','reports/summary'],vals=await Promise.all(keys.map(k=>api('/'+k)));D(Object.fromEntries(keys.map((k,i)=>[k,vals[i]])))}catch(e){M(e.message)}};

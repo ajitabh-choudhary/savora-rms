@@ -1,0 +1,17 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import dotenv from 'dotenv';
+import {auth} from './middleware/auth.js';
+import authRoutes from './routes/auth.js';
+import core from './routes/core.js';
+import {db} from './db.js';
+dotenv.config();
+const app=express();
+app.use(helmet());
+app.use(cors({origin:process.env.CLIENT_ORIGIN||'http://localhost:5173'}));
+app.use(express.json({limit:'1mb'}));
+app.get('/api/health',async(req,res)=>{try{await db.query('SELECT 1');res.json({status:'ok',database:'connected'});}catch(e){res.status(503).json({status:'error',message:e.message});}});
+app.use('/api/auth',authRoutes);
+app.use('/api',auth,core);
+app.listen(process.env.PORT||5000,()=>console.log('RMS API listening on port '+(process.env.PORT||5000)));

@@ -1,0 +1,3 @@
+import dotenv from 'dotenv';import bcrypt from 'bcryptjs';import {db} from './db.js';dotenv.config();
+const demo=[['Ajitabh Choudhary','admin@rms.local','Admin'],['Restaurant Manager','manager@rms.local','Manager'],['Billing Cashier','cashier@rms.local','Cashier'],['Service Waiter','waiter@rms.local','Waiter'],['Kitchen Chef','chef@rms.local','Chef']];
+const hash=await bcrypt.hash('Rms@12345',10);for(const [n,e,r] of demo)await db.query('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),role=VALUES(role)',[n,e,hash,r]);console.log('Demo accounts created. Password: Rms@12345');await db.end();
